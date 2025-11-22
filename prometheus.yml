@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: 'cache-api'
+    static_configs:
+      - targets: ['172.23.249.9:3000']
+    scrape_interval: 5s

@@ -1,0 +1,15 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 60
+      arrivalRate: 50
+      name: "Distribuição Uniforme"
+  processor: "./helpers.js"
+
+scenarios:
+  - name: "Buscar produtos uniformemente"
+    weight: 100
+    flow:
+      - function: "getColdProduct"
+      - get:
+          url: "/products/{{ productId }}"

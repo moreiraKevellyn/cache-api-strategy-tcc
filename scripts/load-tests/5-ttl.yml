@@ -1,0 +1,24 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30
+      arrivalRate: 10
+      name: "Phase 1 - Initial Cache"
+    - pause: 60
+    - duration: 30
+      arrivalRate: 10
+      name: "Phase 2 - After TTL"
+  processor: "./helpers.js"
+
+scenarios:
+  - name: "TTL Test - Same Products"
+    flow:
+      - post:
+          url: "/cache/strategy"
+          json:
+            strategy: "redis"
+      - loop:
+        - get:
+            url: "/products/{{ productId }}"
+        count: 5
+    beforeScenario: "setProductId"

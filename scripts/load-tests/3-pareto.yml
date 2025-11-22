@@ -1,0 +1,22 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 60
+      arrivalRate: 50
+      name: "Pareto 80/20 Distribution"
+  processor: "./helpers.js"
+
+scenarios:
+  - name: "Hot Data - Top 20%"
+    weight: 80
+    flow:
+      - function: "getHotProduct"
+      - get:
+          url: "/products/{{ productId }}"
+  
+  - name: "Cold Data - Remaining 80%"
+    weight: 20
+    flow:
+      - function: "getColdProduct"
+      - get:
+          url: "/products/{{ productId }}"

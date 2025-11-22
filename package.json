@@ -1,0 +1,53 @@
+{
+  "name": "cache-api-tcc-v2",
+  "version": "2.0.0",
+  "description": "Cache Strategy Comparison API - TCC Version 2",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "nodemon --exec ts-node src/server.ts",
+    "start": "node dist/server.js",
+    "seed": "ts-node scripts/seed/generate-products.ts",
+    "test:baseline": "artillery run scripts/load-tests/1-baseline.yml",
+    "test:uniform": "artillery run scripts/load-tests/2-uniform.yml",
+    "test:pareto": "artillery run scripts/load-tests/3-pareto.yml",
+    "test:eviction": "artillery run scripts/load-tests/4-eviction.yml",
+    "test:ttl": "artillery run scripts/load-tests/5-ttl.yml",
+    "test:payload": "artillery run scripts/load-tests/6-payload-sizes.yml",
+    "test:resilience": "artillery run scripts/load-tests/7-resilience.yml",
+    "test:all": "npm run test:baseline && npm run test:uniform && npm run test:pareto && npm run test:eviction",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "clean": "rm -rf dist node_modules package-lock.json"
+  },
+  "keywords": [
+    "cache",
+    "api",
+    "rest",
+    "tcc",
+    "performance"
+  ],
+  "author": "Kevellyn",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "ioredis": "^5.3.2",
+    "lru-cache": "^10.1.0",
+    "node-cache": "^5.1.2",
+    "pg": "^8.11.3",
+    "redis": "^4.6.11"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.6",
+    "@types/pg": "^8.10.9",
+    "artillery": "^2.0.21",
+    "nodemon": "^3.0.2",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

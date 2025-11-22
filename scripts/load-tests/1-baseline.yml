@@ -1,0 +1,14 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 60
+      arrivalRate: 50
+      name: "Baseline - Sem Cache"
+  processor: "./helpers.js"
+
+scenarios:
+  - name: "Buscar produtos"
+    weight: 100
+    flow:
+      - get:
+          url: "/products/{{ $randomNumber(1, 40000) }}"

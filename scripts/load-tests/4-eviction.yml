@@ -1,0 +1,15 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 60
+      arrivalRate: 60
+      name: "Cache Eviction Test"
+  processor: "./helpers.js"
+
+scenarios:
+  - name: "Muitos produtos diferentes"
+    weight: 100
+    flow:
+      - function: "getHotProduct"
+      - get:
+          url: "/products/{{ productId }}"

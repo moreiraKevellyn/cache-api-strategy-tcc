@@ -1,0 +1,23 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 30
+      arrivalRate: 20
+      name: "Before Failure"
+    - duration: 30
+      arrivalRate: 20
+      name: "During Failure"
+    - duration: 30
+      arrivalRate: 20
+      name: "After Recovery"
+  processor: "./helpers.js"
+
+scenarios:
+  - name: "Redis Resilience"
+    flow:
+      - post:
+          url: "/cache/strategy"
+          json:
+            strategy: "redis"
+      - get:
+          url: "/products/{{ $randomNumber(1, 1000) }}"

@@ -1,0 +1,29 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 60
+      arrivalRate: 30
+      name: "Mixed Payload Sizes"
+  processor: "./helpers.js"
+
+scenarios:
+  # 50% - Produtos pequenos (IDs 1-100000)
+  - name: "Small Payloads"
+    weight: 50
+    flow:
+      - get:
+          url: "/products/{{ $randomNumber(1, 100000) }}"
+
+  # 30% - Produtos médios (IDs 100001-160000)
+  - name: "Medium Payloads"
+    weight: 30
+    flow:
+      - get:
+          url: "/products/{{ $randomNumber(100001, 160000) }}"
+
+  # 20% - Produtos grandes (IDs 160001-200000)
+  - name: "Large Payloads"
+    weight: 20
+    flow:
+      - get:
+          url: "/products/{{ $randomNumber(160001, 200000) }}"
