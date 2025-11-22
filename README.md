@@ -114,7 +114,7 @@ CACHE_TTL_SECONDS=300      # TTL padrão (5 min)
 
 ## 👤 Autor
 
-**Kevellyn** - TCC Engenharia de Software
+**Kevellyn** - TCC Engenharia e Arquitetura de Software
 
 ## 📄 Licença
 
